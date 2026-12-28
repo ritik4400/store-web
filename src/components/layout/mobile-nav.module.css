@@ -1,0 +1,24 @@
+.drawer {
+  margin: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(20rem, 85vw);
+  padding: 1rem;
+  border: 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.drawer[open] {
+  animation: slide-in 180ms ease-out;
+}
+
+.drawer::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}

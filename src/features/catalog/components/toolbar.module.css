@@ -1,0 +1,14 @@
+.drawer {
+  margin: 0 0 0 auto;
+  width: min(20rem, 85vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 1rem;
+  border: 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.drawer::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
