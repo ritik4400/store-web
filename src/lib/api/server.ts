@@ -19,7 +19,12 @@ export async function backendFetch(path: string, options: BackendOptions = {}) {
   if (options.body) headers.set("Content-Type", options.contentType ?? "application/json");
   if (options.accessToken) headers.set("Authorization", `Bearer ${options.accessToken}`);
   const clientIp = options.clientIp?.split(",").at(-1)?.trim();
-  if (clientIp) headers.set("X-Forwarded-For", clientIp);
+const proxySecret = process.env.PROXY_SECRET;
+
+if (clientIp && proxySecret) {
+  headers.set("X-Client-IP", clientIp);
+  headers.set("X-Proxy-Secret", proxySecret);
+}
 
   try {
     return await fetch(`${env.apiUrl}${path}`, {
